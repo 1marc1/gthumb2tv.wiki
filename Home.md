@@ -1,5 +1,7 @@
 Welcome to the gthumb2tv wiki!
 
-Here you will find the user manual for gthumb2tv. This wiki is currently a work in progress and additional data will be added as time progresses.
+This wiki and its content is currently a work in progress and additional data will be added as time progresses.
+
+Click the following link for access to the [User Manual](https://github.com/1marc1/gthumb2tv/wiki/User-Manual)
 
 Your feedback is welcomed.
