@@ -1,9 +1,27 @@
-# gthumb2tv Concepts
+# Directory structure
 gthumb2tv Works on the concept that there is one location which contains all your photos. From within gThumb you (optionally) create a library. Within that library you create catalogs. The catalogs are essentially your photo albums. You can use multiple libraries to separate subjects. For example, I have a library called "Family Photos" and a separate library called "Classic Mercedes-Benz". This way my car photo albums do not get mixed with my family photo albums.
 
 If you do not create a library, then the default (unnamed) library is used, which is fine too.
 
-You assign photos to a catalog inside a library. gthumb2tv Will ...
+You assign photos to a catalog inside a library. You do this by selecting photos from your photo source; the location where you download photos from your camera and phone. Then right-click the photos and assign them to a catalog (album). Note that gthumb2tv expects all photos to be under a common location. For example, you could have the following directory structure:
+~~~~
+/data/photos/camera
+/data/photos/myphone
+/data/photos/wifesphone
+~~~~
+
+In the above example, the location that contains all your photos is /data/photos. gthumb2tv Would not work properly if your structure looked like this:
+~~~~
+/data/documents
+/data/camera
+/data/personal/myphone
+/data/personal/documents
+/data/others/wifesphone
+/data/work-related
+~~~~
+In the above example, the common location that contains all your photos would be /data. However, this directory also contains many other directories and documents that will be copied 
+
+
 
 # Download
 To download the latest release of gthumb2tv, [click here](https://github.com/1marc1/gthumb2tv/releases).
