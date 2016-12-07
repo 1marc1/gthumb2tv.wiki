@@ -5,9 +5,12 @@ If you do not create a library, then the default (unnamed) library is used, whic
 
 You assign photos to a catalog inside a library. You do this by selecting photos from your photo source; the location where you download photos from your camera and phone. Then right-click the photos and assign them to a catalog (album). Note that gthumb2tv expects all photos to be under a common location. For example, you could have the following directory structure:
 ~~~~
-/data/photos/camera
-/data/photos/myphone
+/data/photos/camera/2016-12-01
+/data/photos/camera/2016-12-04
+/data/photos/myphone/100-Photos
 /data/photos/wifesphone
+/data/photos/others/Dad/Family Event 1
+/data/photos/others/Dad/Family Event 2
 ~~~~
 
 In the above example, the location that contains all your photos is /data/photos. gthumb2tv Would not work properly if your structure looked like this:
@@ -19,7 +22,7 @@ In the above example, the location that contains all your photos is /data/photos
 /data/others/wifesphone
 /data/work-related
 ~~~~
-In the above example, the common location that contains all your photos would be /data. However, this directory also contains many other directories and documents that will be copied 
+In the above example, the common location that contains all your photos would be /data. However, this directory also contains many other directories and documents that would be copied to your external drive.
 
 
 
