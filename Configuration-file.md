@@ -1,0 +1,1 @@
+Details of gthumb2tv.cfg
