@@ -54,7 +54,45 @@ Example: `EXIFEXT=( JPG JPEG PNG TIFF TIF )`
 This variable can be used to exclude certain extensions from the special album "Latest catalogs". This was particularly done to exclude video clips for use with Kodi (16.1) due to unwanted behaviour of Kodi under certain circumstances. However, this variable can also be used to exclude other file types. The file extensions in the list have to be in lower case.
 
 Example: `EXCL000="mov avi mp4 mkv"`
-
 * NUMCATS
 
+Controls the number of catalogs (albums) you want to include in the special album "Latest Catalogs". Set this value to 0 if you do not wish to have a special album created. Note that if you had previously created a "Latest Catalogs" album, setting this value to 0 will not remove the previously created special album.
+
 Example: `NUMCATS=6`
+* LATESTCATS
+
+This variable controls the name of the special album "Latest Catalogs".
+
+Example: `LATESTCATS='000 Latest Catalogs'`
+* LATCATSIZE, LATCATBACK, LATCATFONT, LATCATFONTSIZE, LATCATFONTCOLOUR
+
+These variables control the album introduction page. Typically, the special album consists of multiple albums. At the start of each album, gthumb2tv will insert an image showing the title of the album. You may experiment with the values of these variables to get the right output for your TV. To get a list of valid colours, run `showrgb` from the command line.
+* `LATCATSIZE` controls the size (in pixels) of the album introduction image. 
+* `LATCATBACK` controls the background colour of the album introduction image.
+* `LATCATFONT` controls the font used to write the album name on the introduction image.
+* `LATCATFONTSIZE` controls the font size for the album introduction image.
+* `LATCATFONTCOLOUR` controls the colour of the font.
+
+Example:
+
+`LATCATSIZE=1024x768`
+
+`LATCATBACK=Black`
+
+`LATCATFONT=Helvetica`
+
+`LATCATFONTSIZE=40`
+
+`LATCATFONTCOLOUR=White`
+* SORT000STYLE
+
+Determines the style by which the albums (catalogs) get sorted before they are added to the "Latest Catalogs" special album. Possible values are "Edited", "AlphaTOP" or "AlphaBOTTOM".
+
+* "Edited" means the "Latest Catalogs" album will be filled with catalogs in the order that they were last edited.
+* "AlphaTOP" means the special album will be filled with catalogs from the top of the alphabetically sorted list of catalogs.
+* "AlphaBOTTOM" means the special album will be filled with catalogs from the bottom of the alphabetically sorted list of catalogs.
+
+Example: `SORT000STYLE=AlphaTOP`
+* SORT000ORDER
+
+Determines the order by which the 
