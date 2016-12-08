@@ -1,5 +1,7 @@
-The following list provides details of the variables found in the configuration file gthumb2tv.cfg. Ensure there are no spaces between the = sign and the value you assign the variable.
+# Configuration file
+The following list provides details of the variables found in the configuration file gthumb2tv.cfg. Ensure there are no spaces between the = sign and the value you assign the variable. This page is split into two sections: the first deals with general settings, whereas the second section specifically deals with settings related to the "Latest Catalogs" album.
 
+## General settings
 * SRCRSYNCDIR
 
 The value of this variable controls the location of the source directory of your photos. Among others, the sychronisation process within gthumb2tv uses this to determine where to copy your photos from.
@@ -42,3 +44,18 @@ Example: `LOGFILE=/tmp/gthumb2tv.log`
 When you import photos via gThumb from your camera, it will create a library structure for the years and dates when you imported your photos. Not everyone uses this library structure to manage their photos, therefore you can use this variable to tell gthumb2tv not to display these libraries during the library selection process. The value of this variable is case-sensitive and should be `"yes"` or `"no"`.
 
 Example: `SKIPYEARLIBS="yes"`
+* EXIFEXT
+
+This variable holds a list of file extensions that can contain EXIF data. To query a file for EXIF data costs time. Therefore, gthumb2tv is limited to only query files with the extensions listed in the `EXIFEXT` for EXIF data. The default value should work for most users. The extensions have to be specified in upper case.
+
+Example: `EXIFEXT=( JPG JPEG PNG TIFF TIF )`
+## Latest catalogs settings
+* EXCL000
+
+This variable can be used to exclude certain extensions from the special album "Latest catalogs". This was particularly done to exclude video clips for use with Kodi (16.1) due to unwanted behaviour of Kodi under certain circumstances. However, this variable can also be used to exclude other file types. The file extensions in the list have to be in lower case.
+
+Example: `EXCL000="mov avi mp4 mkv"`
+
+* NUMCATS
+
+Example: `NUMCATS=6`
