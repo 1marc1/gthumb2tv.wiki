@@ -34,4 +34,11 @@ The very first item in the list is used for when the user selects the default gT
 Example: `declare -a DSTCATDIRS=("/mnt/usb/Photo_Catalogs" "Library1" "/mnt/usb/Photo_Catalogs_Library1" "Library2" "/mnt/usb/Photo_Catalogs_Library2")`
 * LOGFILE
 
+Specifies the location of where to place the log file that is created while running gthumb2tv.
+
 Example: `LOGFILE=/tmp/gthumb2tv.log`
+* SKIPYEARLIBS - available since version 0.2.1
+
+When you import photos via gThumb from your camera, it will create a library structure for the years and dates when you imported your photos. Not everyone uses this library structure to manage their photos, therefore you can use this variable to tell gthumb2tv not to display these libraries during the library selection process. The value of this variable is case-sensitive and should be `"yes"` or `"no"`.
+
+Example: `SKIPYEARLIBS="yes"`
