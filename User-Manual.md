@@ -41,4 +41,4 @@ To download the latest release of gthumb2tv, [click here](https://github.com/1ma
 # Installation
 Included with the archive you downloaded is a file called INSTALL. This file contains the complete installation instructions.
 # Configuration
-After installation you will need to configure the application to work in your environment.
+After installation you will need to configure the application to work in your environment. During the installation you placed the gthumb2tv.cfg file in your home directory. Use your favourite text editor to edit this file. Please visit the [Configuration file](https://github.com/1marc1/gthumb2tv/Configuration-file) page for full details on the variables.
