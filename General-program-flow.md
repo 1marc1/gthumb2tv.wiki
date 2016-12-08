@@ -1,1 +1,28 @@
+# General program flow
 This page gives an outline of the general flow of how this software works.
+
+* Display a list of gThumb libraries to the user. The user selects which library needs to be updated at the destination.
+* Use rsync to copy the photos from the source to the destination, making sure that the destination is an exact copy of the source. Please note that this process is library-agnostic as there is a common source directory containing the photos. For more details, see the chapter "Directory structure".
+* Compare the file names of the gThumb catalogs between the source and destination.
+  * If a catalog is found in the source, which does not exist at the destination, then...
+    * Copy the catalog from the source to the destination.
+    * Create a directory based on the name of the catalog at the destination for the symlinks belonging to this catalog.
+    * Create the symlinks to the actual photos for this catalog inside the newly created directory.
+  * Endif
+
+  * If a catalog is found in the destination, which does not exist at the source, then...
+    * Delete the directory for symlinks belonging to this catalog at the destination.
+    * Delete the catalog file at the destination.
+  * Endif
+
+  * If a catalog is found that exists in the source and the destination, then...
+    * If the source and destination catalog files are identical, then...
+      * Do nothing.
+    * Else
+      * Delete the directory for symlinks belonging to this catalog at the destination.
+      * Delete the catalog file at the destination.
+      * Copy the catalog from the source to the destination.
+      * Create a directory based on the name of the catalog at the destination for the symlinks belonging to this catalog.
+      * Create the symlinks to the actual photos for this catalog inside the newly created directory.
+    * Endif
+  * Endif
