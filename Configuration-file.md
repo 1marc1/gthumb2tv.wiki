@@ -25,3 +25,10 @@ Example: `declare -a TARGETDIRS=("/mnt/usb/Photos" "Library1" "/mnt/usb/Photos_L
 Specifies the directory that holds your gThumb catalogs. The value should point to the location of your default library. The example value presented below should work for most users.
 
 Example: `DEFCATDIR=~/.local/share/gthumb/catalogs`
+* DSTCATDIRS
+
+Similar to the `TARGETDIRS` variable, `DSTCATDIRS` contains a list of values that are used by gthumb2tv to determine the value of `DSTCATDIR`, on the basis of which library was selected by the user. The `DSTCATDIR` variable. The `DSTCATDIR` variable holds the directory name of where the gThumb catalog files reside at the destination.
+
+The very first item in the list is used for when the user selects the default gThumb library. Subsequent pairs of items specify a library name (as it is known to gThumb) and a directory name at the destination that will be used to store the gThumb catalog files for that library.
+
+Example: `declare -a DSTCATDIRS=("/mnt/usb/Photo_Catalogs" "Library1" "/mnt/usb/Photo_Catalogs_Library1" "Library2" "/mnt/usb/Photo_Catalogs_Library2")
