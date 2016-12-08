@@ -10,8 +10,18 @@ Example: `SRCRSYNCDIR=~/Pictures`
 
 The value of this variable controls the location of the target directory of your actual photos. Among others, the sychronisation process within gthumb2tv uses this to determine where to copy your photos to.
 
-Example: `DSTRSYNCDIR=/mnt/usb`
+Ensure that nothing else is in this directory, other than your photos. Due to the way the synchronisation process works inside gthumb2tv, all data will be overwritten in the directory you specify for `DSTRSYNCDIR`.
+
+Example: `DSTRSYNCDIR=/mnt/usb/photos`
 * TARGETDIRS
 
-This variable contains a list of directory names and library names. gthumb2tv Has the ability to synchronise photos to a 
+This variable contains a list of directory names and library names. Based on the library selection the user makes at the start of the program, gthumb2tv determines the value of the variable `TARGETDIR` on the basis of the list `TARGETDIRS`. The `TARGETDIR` variable is used to determine where in the destination to create and store the photo albums. Each photo album in the destination contains symbolic links (symlinks) to the actual photo. The actual photos are stored on the destination in the directory specified by the `DSTRSYNCDIR` variable.
+
+The first item in the list of TARGETDIRS refers to the directory to be used when the user specifies the <default> library. The second and third item specify the name of a library and a directory at the destination, respectively. The fourth and fifth items are again a pair of gThumb library name and destination directory.
+
 Example: `declare -a TARGETDIRS=("/mnt/usb/Photos" "Library1" "/mnt/usb/Photos_Library1" "Library2" "/mnt/usb/Photos_Library2")`
+* DEFCATDIR
+
+Specifies the directory that holds your gThumb catalogs. The value should point to the location of your default library. The example value presented below should work for most users.
+
+Example: `DEFCATDIR=~/.local/share/gthumb/catalogs`
