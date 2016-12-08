@@ -3,6 +3,7 @@ This page gives an outline of the general flow of how this software works.
 
 * Display a list of gThumb libraries to the user. The user selects which library needs to be updated at the destination.
 * Use rsync to copy the photos from the source to the destination, making sure that the destination is an exact copy of the source. Please note that this process is library-agnostic as there is a common source directory containing the photos. For more details, see the chapter "Directory structure".
+  The user can specify to not rsync the photos via the -s command line parameter.
 * Compare the file names of the gThumb catalogs between the source and destination.
   * If a catalog is found in the source, which does not exist at the destination, then...
     * Copy the catalog from the source to the destination.
@@ -26,3 +27,5 @@ This page gives an outline of the general flow of how this software works.
       * Create the symlinks to the actual photos for this catalog inside the newly created directory.
     * Endif
   * Endif
+
+* Create a special album containing the latest catalogs (albums). Through the configuration file, the user can specify what are deemed to be the "latest catalogs", as well as how many catalogs are included in this special album. Please see the [User manual](https://github.com/1marc1/gthumb2tv/wiki/User-Manual) for more details.
