@@ -95,4 +95,42 @@ Determines the style by which the albums (catalogs) get sorted before they are a
 Example: `SORT000STYLE=AlphaTOP`
 * SORT000ORDER
 
-Determines the order by which the 
+Determines the order by which the catalogs are processed. Possible values are "Ascending" or "Descending".
+
+Example: `SORT000ORDER=Ascending`
+## Extended example SORT000STYLE and SORT000ORDER
+In order to better understand the usage of the `SORT000STYLE` and `SORT000ORDER` variables, consider the following example. I have the following six catalogs inside my library, which alphabetically sorted, look like this. I purposely use numbers in my catalog files in a reverse order. This makes it so that within gThumb, the latest event that I took photos of, will always show at the top. You do not have to do this, but it makes the example easier to understand. So, in my example, the last event I took photos, was a day at the beach. Before I went to the beach I visited the zoo and before that I went on holidays, etc.
+* 995 A day at the beach -- (last edited 5 AUG 2016)
+* 996 Visit to the zoo   -- (last edited 27 JUL 2016)
+* 997 Holiday            -- (last edited 25 JUL 2016)
+* 998 Birthday party     -- (last edited 1 AUG 2016)
+* 999 My first photos    -- (last edited 20 JUN 2016)
+
+You notice that the last edited dates of the catalogs are not sequential to when these events took place. This happens when you create a catalog and add more photos to it at a later stage. For example, my birthday party was on 22 June, for which I created a catalog and added photos to it. I came back from my holiday on 25 July and created a catalog and added the holiday photos. Two days later, I returned from a visit to the zoo; for which I created a catalog and added photos. Then, on 1 August a friend who was at my birthday party send me some photos he took. I added his photos to my photo album that same day. As a result, the last edited dates of the catalogs are not necessarily sequential.
+
+Back to our example and how the creation of the "Latest catalogs" special album works.
+
+Let's assume that we set the `NUMCATS` variable to 3. This means that when the special album "Latest catalogs" gets created, three catalogs (albums) will be included. The question now is: what are considered the latest three albums?
+
+This is where the `SORT000STYLE` and `SORT000ORDER` variables come into play.
+
+If we set `SORT000STYLE` to "Edited", gthumb2tv will look at the date/time the catalogs were last edited. So, in ascending order this looks like this:
+* 996 Visit to the zoo   -- (last edited 27 JUL 2016)
+* 998 Birthday party     -- (last edited 1 AUG 2016)
+* 995 A day at the beach -- (last edited 5 AUG 2016)
+
+The result will be that when the special album is created, I will first see my photos from when I visited the zoo, followed by my birthday party, followed by my day at the beach. In descending order (the `SORT000ORDER` variable) it is the opposite of the above list (i.e. first album 995, then 998, then 996).
+
+If we set `SORT000STYLE` to "AlphaTOP", gthumb2tv will look at the alphabetical order of the catalogs. In ascending order this looks like this:
+* 995 A day at the beach -- (last edited 5 AUG 2016)
+* 996 Visit to the zoo   -- (last edited 27 JUL 2016)
+* 997 Holiday            -- (last edited 25 JUL 2016)
+
+The result now is that inside the special album, I will first see the photos from my day at the beach, followed by the photos from the zoo and finally my holiday photos. In descending order (the `SORT000ORDER` variable) the opposite happens - first the holiday photos, then the zoo photos and then the beach photos.
+
+If we set `SORT000STYLE` to "AlphaBOTTOM", gthumb2tv will again look at the alphabetical order of the catalogs, however this time, it will pick catalogs from the bottom of the list of catalogs. In ascending order this looks like this:
+* 997 Holiday            -- (last edited 25 JUL 2016)
+* 998 Birthday party     -- (last edited 1 AUG 2016)
+* 999 My first photos    -- (last edited 20 JUN 2016)
+
+The result now is that inside the special album, I will first see the my holiday photos, then my birthday photos and finally my very first photos. In descending order (the `SORT000ORDER` variable) the opposite happens - first my very first photos, then my birthday photos and finally my holiday photos.
