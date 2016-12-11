@@ -1,6 +1,15 @@
 # General program flow
 This page gives an outline of the general flow of how this software works.
+## High level overview
+The general workflow is as follows:
+* Make photos.
+* Upload photos to your computer.
+* Assign photos to catalogs in gThumb.
+* Use gthumb2tv to synchronise catalogs to external device.
+* Connect external device to TV.
+* Enjoy your photos on your TV.
 
+## Detailed overview
 * Display a list of gThumb libraries to the user. The user selects which library needs to be updated at the destination.
 * Use rsync to copy the photos from the source to the destination, making sure that the destination is an exact copy of the source. Please note that this process is library-agnostic as there is a common source directory containing the photos. For more details, see the chapter "Directory structure".
   The user can specify to not rsync the photos via the -s command line parameter.
