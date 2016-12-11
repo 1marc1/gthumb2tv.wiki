@@ -6,6 +6,9 @@ Click the following link for access to the [User Manual](https://github.com/1mar
 
 Your feedback is welcomed.
 
+## News
+12 DEC 16 - Work on version 0.2.5 has started!
+
 ## General workflow
 The general workflow is as follows:
 * Make photos.
