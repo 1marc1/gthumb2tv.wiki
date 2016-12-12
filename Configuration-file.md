@@ -134,3 +134,10 @@ If we set `SORT000STYLE` to "AlphaBOTTOM", gthumb2tv will again look at the alph
 * 999 My first photos    -- (last edited 20 JUN 2016)
 
 The result now is that inside the special album, I will first see the my holiday photos, then my birthday photos and finally my very first photos. In descending order (the `SORT000ORDER` variable) the opposite happens - first my very first photos, then my birthday photos and finally my holiday photos.
+
+# Ad hoc exporting
+* EXPORTDIR - available since version 0.2.5
+
+Specifies a default directory to use when performing an ad hoc export of one or more catalogs. It is not required to specify a value for this variable, however if you do specify a value, ensure you enclose it in double quotes. When using gthumb2tv to perform an ad hoc export, this value of this variable will be suggested as an export destination. If you change the value during interaction with gthumb2tv, the updated value will be stored in the configuration file. If you wish to use a different export directory, without updating the value stored in the configuration file, then specify the value on the command line. For example: `gthumb2tv -e /mnt/myusbkey`.
+
+Example: `EXPORTDIR="/mnt/usb"`
